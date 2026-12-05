@@ -56,3 +56,10 @@ header a.on{text-decoration:underline;text-underline-offset:4px}
   .infopage .portrait{position:static;transform:none;width:70%;margin:20px auto 30px}
 }
 @media (max-width:560px){.grid{grid-template-columns:1fr}header{font-size:16px}}
+
+/* tweaks */
+header { font-size: 15px; }
+.filters { font-size: 13px; margin: 8vh 0 8vh; }
+.grid { padding: 0 14vw 20vh; gap: 48px 5vw; }
+.card .cap { font-size: 12px; }
+@media (max-width: 900px) { .grid { padding: 0 6vw 12vh; } }
