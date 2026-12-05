@@ -1,0 +1,63 @@
+backend:
+  name: github
+  repo: YOUR-GITHUB-USER/YOUR-REPO          # <- change
+  branch: main
+  base_url: https://YOUR-SITE.pages.dev     # <- change (your Cloudflare domain)
+  auth_endpoint: oauth/auth
+
+# local_backend: true   # uncomment + run `npx decap-server` to edit locally
+
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  - name: projects
+    label: Projects
+    folder: content/projects
+    extension: json
+    format: json
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} — {{role}}"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Role line (shown under image), name: role, widget: string, hint: "e.g. Art Direction & Production" }
+      - label: Type
+        name: categories
+        widget: select
+        multiple: true
+        options:
+          - { label: Art Direction, value: art-direction }
+          - { label: Photography, value: photography }
+          - { label: Creative / Community Production, value: creative-production }
+      - { label: Date (sorts newest first), name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - { label: Cover image, name: cover, widget: image }
+      - { label: Write-up, name: description, widget: text }
+      - { label: Function, name: function, widget: string, required: false }
+      - { label: Team, name: team, widget: list, required: false, field: { label: Person / role, name: person, widget: string } }
+      - label: Media (photos and videos, shown one at a time)
+        name: media
+        widget: list
+        required: false
+        fields:
+          - { label: Image, name: image, widget: image, required: false }
+          - { label: Video (mp4), name: video, widget: file, required: false }
+          - { label: Alt text, name: alt, widget: string, required: false }
+      - { label: BTS / process images, name: bts, widget: list, required: false, field: { label: Image, name: image, widget: image } }
+
+  - name: pages
+    label: Pages
+    files:
+      - label: Information
+        name: info
+        file: content/info.json
+        format: json
+        fields:
+          - { label: Name, name: name, widget: string }
+          - { label: Portrait (4:3), name: portrait, widget: image }
+          - { label: Bio, name: bio, widget: text }
+          - { label: Email, name: email, widget: string }
+          - { label: Phone, name: phone, widget: string, required: false }
+          - { label: Instagram handle, name: instagram, widget: string, required: false }
+          - { label: Location, name: location, widget: string, required: false }
+          - { label: Selected clients, name: clients, widget: list, required: false, field: { label: Client, name: client, widget: string } }
