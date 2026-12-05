@@ -25,7 +25,7 @@ function route() {
 
 function home(type) {
   const list = data.p.filter(p => type === 'all' || (p.categories || []).includes(type));
-  app.innerHTML = `<h1 class="big">PROJECTS</h1>
+  app.innerHTML = `
     <nav class="filters">${TYPES.map(([k, l]) => `<a href="#/projects/${k}" class="${k === type ? 'on' : ''}">${l}</a>`).join('')}</nav>
     <section class="grid" id="grid">${list.length ? '' : '<p class="empty">Nothing here yet.</p>'}</section>`;
   const grid = $('#grid'); let n = 0;
