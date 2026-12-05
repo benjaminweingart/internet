@@ -4,11 +4,12 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;
 const paras = s => esc(s).split(/\n{2,}/).map(t => `<p>${t.replace(/\n/g,'<br>')}</p>`).join('');
 // Slightly uneven hand-drawn dots, cycled so no two neighbours match
 const DOTS = [
-  'M5.1 .6C7.6 .4 9.6 2.3 9.4 5S7.4 9.5 4.8 9.4 .5 7.3 .7 4.8 2.7 .8 5.1 .6Z',
-  'M4.7 .5C7.3 .7 9.5 2.6 9.3 5.2S7.1 9.6 4.6 9.3.6 7.2 .8 4.6 2.4 .4 4.7 .5Z',
-  'M5.3 .7C7.9 .9 9.3 3 9.5 5.3S7.5 9.4 5 9.5.7 7.6 .6 5.1 2.8 .5 5.3 .7Z'
+  'M3.2 1C5 -.1 8.6 .8 9.5 3.9 10.1 6.6 8 9.6 5.1 9.4 2.6 9.9 .2 7.4 .5 4.9 .7 3.2 1.9 1.7 3.2 1Z',
+  'M5.6 .3C8.3 .8 9.9 3.4 9.1 6.2 8.6 8.4 6.1 9.8 3.9 9.1 1.4 8.7 .1 6.2 .9 3.9 1.5 2 3 1.4 4.2 1.2 4.7 .9 5 .4 5.6 .3Z',
+  'M4.5 1.2C6.8 .2 9.8 2.1 9.7 4.7 9.9 7.2 7.6 8.9 5 8.8 2.5 9.2 .1 7.5 .4 5.2 .2 3.1 2.4 1.5 4.5 1.2Z',
+  'M5.4 .2C7.6 .6 8.8 2.6 8.7 5 8.9 7.6 6.9 9.9 4.6 9.6 2.4 9.5 1 7.6 1.1 5.2 .9 2.8 3 0 5.4 .2Z'
 ];
-const dot = i => `<svg class="dot" viewBox="0 0 10 10" aria-hidden="true" style="transform:rotate(${(i * 47) % 360}deg)"><path d="${DOTS[i % DOTS.length]}"/></svg>`;
+const dot = i => `<svg class="dot" viewBox="0 0 10 10" aria-hidden="true" style="transform:rotate(${(i * 71) % 360}deg)"><path d="${DOTS[i % DOTS.length]}"/></svg>`;
 let data = {}, cleanup = () => {};
 
 async function load() {
