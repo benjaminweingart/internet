@@ -62,3 +62,4 @@ header { font-size: 15px; }
 .grid { padding: 0 14vw 20vh; gap: 48px 5vw; }
 .card .cap { font-size: 12px; }
 @media (max-width: 900px) { .grid { padding: 0 6vw 12vh; } }
+.dot{display:inline-block;width:.6em;height:.6em;margin-right:.55em;fill:currentColor;vertical-align:baseline;position:relative;top:.02em}

@@ -2,6 +2,13 @@ const $ = s => document.querySelector(s), app = $('#app');
 const TYPES = [['all','All'],['art-direction','Art Direction'],['photography','Photography'],['creative-production','Creative / Community Production']];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const paras = s => esc(s).split(/\n{2,}/).map(t => `<p>${t.replace(/\n/g,'<br>')}</p>`).join('');
+// Slightly uneven hand-drawn dots, cycled so no two neighbours match
+const DOTS = [
+  'M5.1 .6C7.6 .4 9.6 2.3 9.4 5S7.4 9.5 4.8 9.4 .5 7.3 .7 4.8 2.7 .8 5.1 .6Z',
+  'M4.7 .5C7.3 .7 9.5 2.6 9.3 5.2S7.1 9.6 4.6 9.3.6 7.2 .8 4.6 2.4 .4 4.7 .5Z',
+  'M5.3 .7C7.9 .9 9.3 3 9.5 5.3S7.5 9.4 5 9.5.7 7.6 .6 5.1 2.8 .5 5.3 .7Z'
+];
+const dot = i => `<svg class="dot" viewBox="0 0 10 10" aria-hidden="true" style="transform:rotate(${(i * 47) % 360}deg)"><path d="${DOTS[i % DOTS.length]}"/></svg>`;
 let data = {}, cleanup = () => {};
 
 async function load() {
@@ -31,9 +38,9 @@ function home(type) {
   const grid = $('#grid'); let n = 0;
   // Reveal 3 projects (one row) at a time as you scroll
   const add = () => {
-    list.slice(n, n + 3).forEach(p => grid.insertAdjacentHTML('beforeend',
+    list.slice(n, n + 3).forEach((p, k) => grid.insertAdjacentHTML('beforeend',
       `<a class="card" href="#/project/${esc(p.slug)}"><img src="${esc(p.cover)}" alt="${esc(p.title)}">
-       <p class="cap">-- ${esc(p.title)}${p.role ? ' - ' + esc(p.role) : ''}</p></a>`));
+       <p class="cap">${dot(n + k)} ${esc(p.title)}${p.role ? ' - ' + esc(p.role) : ''}</p></a>`));
     n += 3;
   };
   const check = () => { if (n < list.length && innerHeight + scrollY > document.documentElement.scrollHeight - 500) add(); };
