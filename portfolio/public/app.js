@@ -33,7 +33,7 @@ function home(type) {
   const add = () => {
     list.slice(n, n + 3).forEach(p => grid.insertAdjacentHTML('beforeend',
       `<a class="card" href="#/project/${esc(p.slug)}"><img src="${esc(p.cover)}" alt="${esc(p.title)}">
-       <p class="cap">● ${esc(p.title)}${p.role ? ' - ' + esc(p.role) : ''}</p></a>`));
+       <p class="cap">-- ${esc(p.title)}${p.role ? ' - ' + esc(p.role) : ''}</p></a>`));
     n += 3;
   };
   const check = () => { if (n < list.length && innerHeight + scrollY > document.documentElement.scrollHeight - 500) add(); };
