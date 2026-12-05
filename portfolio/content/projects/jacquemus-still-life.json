@@ -1,5 +1,34 @@
-{"title":"Jacquemus Still Life","role":"Photography","categories":["photography"],"date":"2026-06-01","cover":"/uploads/p5.svg",
-"description":"A short write-up of the project goes here. Two or three sentences on the idea, the brief and how it came together.",
-"function":"Photography","team":["Photographer - Name","Stylist - Name","Producer - Name"],
-"media":[{"image":"/uploads/p5.svg","alt":""},{"image":"/uploads/p1.svg","alt":""},{"image":"/uploads/p3.svg","alt":""}],
-"bts":["/uploads/bts1.svg","/uploads/bts2.svg"]}
+{
+  "title": "26W",
+  "role": "Photography",
+  "categories": [
+    "photography"
+  ],
+  "date": "2026-06-01",
+  "cover": "/uploads/26_bw_flash-freeze_1.16.26_dsc07328.jpg",
+  "description": "A short write-up of the project goes here. Two or three sentences on the idea, the brief and how it came together.",
+  "function": "Photography",
+  "team": [
+    "Photographer - Name",
+    "Stylist - Name",
+    "Producer - Name"
+  ],
+  "media": [
+    {
+      "image": "/uploads/p5.svg",
+      "alt": ""
+    },
+    {
+      "image": "/uploads/p1.svg",
+      "alt": ""
+    },
+    {
+      "image": "/uploads/p3.svg",
+      "alt": ""
+    }
+  ],
+  "bts": [
+    "/uploads/bts1.svg",
+    "/uploads/bts2.svg"
+  ]
+}
