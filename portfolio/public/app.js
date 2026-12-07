@@ -62,7 +62,7 @@ function project(slug) {
         ${(p.team || []).length ? `<h4>Team</h4><p>${p.team.map(esc).join('<br>')}</p>` : ''}</div>
     </div>
     <div class="stage" id="stage"></div>
-    ${bts.length ? `<div class="bts" id="bts"><span></span><img alt="Behind the scenes"></div>` : ''}
+    ${bts.length ? `<div class="bts" id="bts"><span></span><div class="btsmedia"></div></div>` : ''}
   </section><div class="pager" id="pager"></div>`;
   let i = 0, b = 0;
   const show = () => {
@@ -81,7 +81,13 @@ function project(slug) {
   addEventListener('keydown', key); cleanup = () => removeEventListener('keydown', key);
   show();
   if (bts.length) {
-    const draw = () => { $('#bts span').textContent = `BTS ${b + 1}/${bts.length}`; $('#bts img').src = bts[b]; };
+    const draw = () => {
+      const it = bts[b], src = typeof it === 'string' ? { image: it } : it;
+      $('#bts span').textContent = `BTS ${b + 1}/${bts.length}`;
+      $('#bts .btsmedia').innerHTML = src.video
+        ? `<video src="${esc(src.video)}" autoplay muted loop playsinline></video>`
+        : `<img src="${esc(src.image)}" alt="${esc(src.alt || 'Behind the scenes')}">`;
+    };
     $('#bts').addEventListener('click', () => { b = (b + 1) % bts.length; draw(); }); draw();
   }
 }

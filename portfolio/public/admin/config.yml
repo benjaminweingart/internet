@@ -43,7 +43,14 @@ collections:
           - { label: Image, name: image, widget: image, required: false }
           - { label: Video (mp4), name: video, widget: file, required: false }
           - { label: Alt text, name: alt, widget: string, required: false }
-      - { label: BTS / process images, name: bts, widget: list, required: false, field: { label: Image, name: image, widget: image } }
+      - label: BTS / process (photos and videos, shown in the small corner box)
+        name: bts
+        widget: list
+        required: false
+        fields:
+          - { label: Image, name: image, widget: image, required: false }
+          - { label: Video (mp4), name: video, widget: file, required: false }
+          - { label: Alt text, name: alt, widget: string, required: false }
 
   - name: pages
     label: Pages

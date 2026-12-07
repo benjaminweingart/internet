@@ -33,7 +33,8 @@ header a.on{text-decoration:underline;text-underline-offset:4px}
 .counter{position:fixed;right:var(--pad);top:0;height:var(--h);display:none}
 .pager{position:fixed;right:calc(var(--pad) + 120px);top:0;height:var(--h);display:flex;align-items:center;font-size:18px;z-index:11}
 .bts{position:fixed;left:var(--pad);bottom:var(--pad);width:190px;font-size:12px;cursor:pointer}
-.bts img{width:100%;aspect-ratio:4/3;object-fit:cover;margin-top:6px}
+.bts .btsmedia{margin-top:6px}
+.bts img,.bts video{width:100%;height:auto;max-height:42vh;object-fit:contain;object-position:left bottom}
 
 /* information */
 .infopage{min-height:calc(100vh - var(--h));padding:var(--pad);display:grid;grid-template-columns:repeat(12,1fr);
