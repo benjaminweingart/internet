@@ -62,15 +62,28 @@ function project(slug) {
     $('#stage').innerHTML = m.video
       ? `<video src="${esc(m.video)}" autoplay muted loop playsinline controls></video>`
       : `<img src="${esc(m.image)}" alt="${esc(m.alt || p.title)}">`;
-    $('#pager').textContent = media.length > 1 ? `${i + 1} · ${media.length}` : '';
+    $('#pager').innerHTML = media.length > 1
+      ? `<span class="pn"><button class="arr" data-d="-1" aria-label="Previous">←</button><span>${i + 1}</span></span><span class="sl">/</span><span class="pn"><button class="arr" data-d="1" aria-label="Next">→</button><span>${media.length}</span></span>`
+      : '';
+    placePager();
+    const el = $('#stage img, #stage video');
+    if (el) ['load', 'loadedmetadata'].forEach(ev => el.addEventListener(ev, placePager, { once: true }));
   };
+  const placePager = () => {
+    const el = $('#stage img, #stage video'), pg = $('#pager');
+    if (!el || !pg) return;
+    const left = el.getBoundingClientRect().left;
+    pg.style.right = (innerWidth > 900 && left > 0 ? innerWidth - left + 16 : '') + (innerWidth > 900 && left > 0 ? 'px' : '');
+  };
+  $('#pager').addEventListener('click', e => { const a = e.target.closest('.arr'); if (a) step(+a.dataset.d); });
+  addEventListener('resize', placePager);
   const step = d => { i = (i + d + media.length) % media.length; show(); };
   $('#stage').addEventListener('click', e => {
     if (e.target.tagName === 'VIDEO') return;
     const r = $('#stage').getBoundingClientRect(); step(e.clientX < r.left + r.width / 2 ? -1 : 1);
   });
   const key = e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); };
-  addEventListener('keydown', key); cleanup = () => removeEventListener('keydown', key);
+  addEventListener('keydown', key); cleanup = () => { removeEventListener('keydown', key); removeEventListener('resize', placePager); };
   show();
   if (bts.length) {
     const draw = () => {
