@@ -5,8 +5,8 @@ const paras = s => esc(s).split(/\n{2,}/).map(t => `<p>${t.replace(/\n/g,'<br>')
 // Every project gets its own hand-drawn dot, generated from its slug so it stays the same on each visit
 const seeded = str => { let h = 1779033703 ^ str.length; for (let i = 0; i < str.length; i++) { h = Math.imul(h ^ str.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); } return () => { h = Math.imul(h ^ (h >>> 16), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; }; };
 const blob = seed => {
-  const r = seeded(seed), turns = 1.55 + r() * .35, dir = r() < .5 ? 1 : -1, a0 = r() * Math.PI * 2;
-  const p1 = r() * 6.28, p2 = r() * 6.28, amp = .25 + r() * .25, cx = (r() - .5) * .5, cy = (r() - .5) * .5, N = 70, f = v => v.toFixed(2);
+  const r = seeded(seed), turns = 1.55 + r() * .35, dir = r() < .5 ? 1 : -1, jit = (r() - .5) * .25, a0 = (dir === 1 ? Math.PI * 1.25 : -Math.PI * .25) + jit - dir * turns * Math.PI * 2;
+  const p1 = r() * 6.28, p2 = r() * 6.28, amp = .25 + r() * .25, cx = (r() - .5) * .5, cy = (r() - .5) * .5, N = 90, f = v => v.toFixed(2);
   const wob = (r() - .5) * .5, pts = [];
   for (let i = 0; i <= N; i++) {
     const t = i / N, a = a0 + dir * turns * Math.PI * 2 * t;
@@ -25,7 +25,7 @@ const blob = seed => {
   const d = 'M' + all.map(q => f(q[0]) + ' ' + f(q[1])).join('L') + 'Z';
   return { d, size: 1.4 + r() * .2 };
 };
-const dot = slug => { const b = blob(String(slug)); return `<svg class="dot" viewBox="0 0 10 10" aria-hidden="true" style="width:${b.size.toFixed(2)}em;height:${b.size.toFixed(2)}em"><path d="${b.d}" filter="url(#chalk)"/></svg>`; };
+const dot = slug => { const b = blob(String(slug)); return `<svg class="dot" viewBox="0 0 10 10" aria-hidden="true" style="width:${b.size.toFixed(2)}em;height:${b.size.toFixed(2)}em"><path d="${b.d}"/></svg>`; };
 let data = {}, cleanup = () => {};
 
 async function load() {
