@@ -63,5 +63,4 @@ header { font-size: 15px; }
 .grid { padding: 0 14vw 20vh; gap: 48px 5vw; }
 .card .cap { font-size: 12px; }
 @media (max-width: 900px) { .grid { padding: 0 6vw 12vh; } }
-.dot{display:inline-block;margin-right:.5em;fill:none;stroke:currentColor;stroke-width:1.1px;stroke-linecap:round;stroke-linejoin:round;vertical-align:baseline;position:relative;top:.12em;overflow:visible}
-.dot path{vector-effect:non-scaling-stroke}
+.dot{display:inline-block;margin-right:.5em;fill:currentColor;stroke:none;vertical-align:baseline;position:relative;top:.2em;overflow:visible}
