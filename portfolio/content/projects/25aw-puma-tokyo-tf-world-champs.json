@@ -90,5 +90,45 @@
       "alt": ""
     }
   ],
-  "bts": []
+  "bts": [
+    {
+      "image": "/uploads/bts-01-teams-watch-party.jpg",
+      "alt": ""
+    },
+    {
+      "video": "/uploads/bts-02-clip.mp4"
+    },
+    {
+      "image": "/uploads/bts-03-onigiri.jpg",
+      "alt": ""
+    },
+    {
+      "image": "/uploads/bts-04-hotel-bathroom.jpg",
+      "alt": ""
+    },
+    {
+      "image": "/uploads/bts-05-jimny.jpg",
+      "alt": ""
+    },
+    {
+      "image": "/uploads/bts-06-stadium.jpg",
+      "alt": ""
+    },
+    {
+      "image": "/uploads/bts-07-messages.jpg",
+      "alt": ""
+    },
+    {
+      "image": "/uploads/bts-08-bolt-team.jpg",
+      "alt": ""
+    },
+    {
+      "image": "/uploads/bts-09-toilet-controls.jpg",
+      "alt": ""
+    },
+    {
+      "image": "/uploads/bts-10-creative-logistics.jpg",
+      "alt": ""
+    }
+  ]
 }
