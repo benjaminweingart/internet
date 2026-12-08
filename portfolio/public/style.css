@@ -63,3 +63,7 @@ header { font-size: 15px; }
 .grid { padding: 0 14vw 20vh; gap: 48px 5vw; }
 .card .cap { font-size: 12px; }
 @media (max-width: 900px) { .grid { padding: 0 6vw 12vh; } }
+
+/* grid images: always 3:4 (portrait) or 4:3 (landscape), cropped to fit */
+.card img { aspect-ratio: 3 / 4; object-fit: cover; }
+.card img.land { aspect-ratio: 4 / 3; }

@@ -96,3 +96,9 @@ function info() {
   </section>`;
 }
 load();
+
+// grid thumbnails: landscape sources show 4:3, everything else 3:4
+document.addEventListener('load', e => {
+  const i = e.target;
+  if (i.tagName === 'IMG' && i.closest && i.closest('.card')) i.classList.toggle('land', i.naturalWidth > i.naturalHeight);
+}, true);
