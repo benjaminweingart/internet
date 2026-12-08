@@ -1,4 +1,14 @@
-{"name":"Your Name","portrait":"/uploads/portrait.svg",
-"bio":"Short bio about you and the work: art direction, photography and creative / community production.\n\nA second paragraph about how you work and who you work with.",
-"email":"you@example.com","phone":"+1 555 000 0000","instagram":"@yourhandle","location":"Boston, MA",
-"clients":["Client One","Client Two","Client Three"]}
+{
+  "name": "Benjamin Weingart",
+  "portrait": "/uploads/11_july_07-24-26__7052943.jpg",
+  "bio": "Hi, I’m Ben. I’m a photographer, art director, people connecter, and lifelong runner with a passion for building teams and finding creative solutions. \n\nMy work is rooted in humanity- rough around the edges, imperfect. Just like me. It’s observational, and rational- exploring how even the most mundane moments, can be made special through the right lens. \n\nI currently work in house for PUMA’s running and training division as an AD. And am building the Boston based running team, Brick Layers Union. \n\nThanks for spending time on my site. It’s a privilege.",
+  "email": "--",
+  "phone": "6179975705",
+  "instagram": "@benjaminweingart",
+  "location": "Boston, MA",
+  "clients": [
+    "Client One",
+    "Client Two",
+    "Client Three"
+  ]
+}
