@@ -5,22 +5,17 @@ const paras = s => esc(s).split(/\n{2,}/).map(t => `<p>${t.replace(/\n/g,'<br>')
 // Every project gets its own hand-drawn dot, generated from its slug so it stays the same on each visit
 const seeded = str => { let h = 1779033703 ^ str.length; for (let i = 0; i < str.length; i++) { h = Math.imul(h ^ str.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); } return () => { h = Math.imul(h ^ (h >>> 16), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; }; };
 const blob = seed => {
-  const r = seeded(seed), n = 8 + Math.floor(r() * 4), sx = .8 + r() * .35, sy = .8 + r() * .35, pts = [];
-  for (let i = 0; i < n; i++) {
-    const a = (i / n) * Math.PI * 2 + (r() - .5) * .42;
-    let rad = 3.5 + r() * 1.5;
-    if (r() < .3) rad *= .86;
-    pts.push([5 + Math.cos(a) * rad * sx, 5 + Math.sin(a) * rad * sy]);
+  const r = seeded(seed), turns = 2 + r() * .5, dir = r() < .5 ? 1 : -1, a0 = r() * Math.PI * 2;
+  const p1 = r() * 6.28, p2 = r() * 6.28, amp = .2 + r() * .2, cx = (r() - .5) * .5, cy = (r() - .5) * .5, N = 90, f = v => v.toFixed(2);
+  let d = '';
+  for (let i = 0; i <= N; i++) {
+    const t = i / N, a = a0 + dir * turns * Math.PI * 2 * t;
+    const rad = .35 + 4.3 * t + Math.sin(t * 9 + p1) * amp + Math.sin(t * 17 + p2) * amp * .5;
+    d += `${i ? 'L' : 'M'}${f(5 + cx + Math.cos(a) * rad)} ${f(5 + cy + Math.sin(a) * rad)}`;
   }
-  const f = v => v.toFixed(2);
-  let d = `M${f(pts[0][0])} ${f(pts[0][1])}`;
-  for (let i = 0; i < n; i++) {
-    const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
-    d += `C${f(p1[0] + (p2[0] - p0[0]) / 6)} ${f(p1[1] + (p2[1] - p0[1]) / 6)} ${f(p2[0] - (p3[0] - p1[0]) / 6)} ${f(p2[1] - (p3[1] - p1[1]) / 6)} ${f(p2[0])} ${f(p2[1])}`;
-  }
-  return { d: d + 'Z', rot: Math.floor(r() * 360), size: .56 + r() * .2 };
+  return { d, rot: Math.floor(r() * 360), size: 1.05 + r() * .2 };
 };
-const dot = slug => { const b = blob(String(slug)); return `<svg class="dot" viewBox="-.5 -.5 11 11" aria-hidden="true" style="width:${b.size.toFixed(2)}em;height:${b.size.toFixed(2)}em;transform:rotate(${b.rot}deg)"><path d="${b.d}"/></svg>`; };
+const dot = slug => { const b = blob(String(slug)); return `<svg class="dot" viewBox="0 0 10 10" aria-hidden="true" style="width:${b.size.toFixed(2)}em;height:${b.size.toFixed(2)}em"><path d="${b.d}"/></svg>`; };
 let data = {}, cleanup = () => {};
 
 async function load() {
