@@ -37,5 +37,14 @@
     {
       "image": "/uploads/26aw_run_fast-r3_layouts_v3_r5.jpg"
     }
+  ],
+  "bts": [
+    {
+      "image": "/uploads/26aw-fast-r4-bts-lab.jpg",
+      "alt": ""
+    },
+    {
+      "video": "/uploads/26aw-fast-r4-bts-clip.mp4"
+    }
   ]
 }
