@@ -34,10 +34,26 @@
   ],
   "bts": [
     "/uploads/26_jan-feb_march07-23-26_r1044218.jpg",
+    {
+      "image": "/uploads/26aw-deviate-bts-ladder.jpg",
+      "alt": ""
+    },
     "/uploads/26_jan-feb_march07-23-26_r1044263.jpg",
     "/uploads/26_jan-feb_march07-23-26_r1044303.jpg",
+    {
+      "image": "/uploads/26aw-deviate-bts-peace.jpg",
+      "alt": ""
+    },
     "/uploads/26_jan-feb_march07-23-26_r1044301.jpg",
+    {
+      "image": "/uploads/26aw-deviate-bts-tech-scout.jpg",
+      "alt": ""
+    },
     "/uploads/26_jan-feb_march07-23-26_r1044319.jpg",
-    "/uploads/26_jan-feb_march07-23-26_r1044224.jpg"
+    "/uploads/26_jan-feb_march07-23-26_r1044224.jpg",
+    {
+      "image": "/uploads/26aw-deviate-bts-weather.jpg",
+      "alt": ""
+    }
   ]
 }
